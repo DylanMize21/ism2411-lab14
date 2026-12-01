@@ -1,7 +1,8 @@
 
 # ---Self-Refection---
-
-
+#1 The hardest call was when i had to fill in the missing pieces and quantities with the average or just delete those rows. Before deciding I would asl the sales team for the product prices so I could fill in the exact price.
+#2 I made sure all my comments explain why each step was needed for the business like deleting rows without an order ID so we can track sales, and keeping negative prices since they are customer returns—instead of just repeating what the code does.
+#3 a max quantity of 9,999, which is clearly a fake placeholder number that would mess up our totals.
 # ---EXERCISE 1---
 import pandas as pd
 df = pd.read_csv("data/messy_sales.csv")
