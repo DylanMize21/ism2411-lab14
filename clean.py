@@ -45,7 +45,26 @@ df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 print("\n--- UPDATED DTYPES ---")
 print(df.dtypes)
 # ---EXERCISE 5---
+dup_count = df.duplicated().sum()
+print(f"\nDuplicate rows found: {dup_count}")
 
+if dup_count > 0:
+    df = df.drop_duplicates()
+
+print(f"Shape after removing duplicates: {df.shape}")
 # ---EXERCISE 6---
+print("\n--- SUMMARY STATISTICS ---")
+print(df.describe())
 
+df = df[df["quantity_sold"] != 9999]
+print(f"\nShape after removing 9999 placeholder rows: {df.shape}")
 # ---EXERCISE 7---
+df.to_csv("data/clean_sales.csv", index=False)
+
+check_default = pd.read_csv("data/clean_sales.csv")
+print("\n--- RELOADED CSV (DEFAULT) ---")
+check_default.info()
+
+check_parsed = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+print("\n--- RELOADED CSV (WITH PARSE_DATES) ---")
+check_parsed.info()
